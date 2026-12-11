@@ -43,7 +43,7 @@ export async function extractInvoice(req, res) {
         dueDate: '',
         currency: 'USD',
         lineItems: [],
-        subtotal: 0,
+        subtotal: null,
         tax: 0,
         total: null,
         uncertainFields: [],
@@ -119,7 +119,7 @@ export async function approveInvoice(req, res) {
       dueDate: req.body.dueDate ?? '',
       currency: req.body.currency || 'USD',
       lineItems: Array.isArray(req.body.lineItems) ? req.body.lineItems : [],
-      subtotal: req.body.subtotal ?? 0,
+      subtotal: req.body.subtotal ?? null,
       tax: req.body.tax ?? 0,
       total: req.body.total,
       fileName: req.body.fileName ?? '',
@@ -214,6 +214,11 @@ export async function getInvoices(_req, res) {
  */
 export async function deleteInvoice(req, res) {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: 'Database is not connected. Check MONGODB_URI in server/.env.',
+      });
+    }
 
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid invoice ID.' });
