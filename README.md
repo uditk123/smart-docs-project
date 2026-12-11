@@ -1,7 +1,8 @@
 # SmartDocs — City Council Invoice Triage: `Udit kumar`
 
 > **Assessment:** SmartDocs Vector Challenge  
-> **Live Link:** `<link once deployed, or http://localhost:5173 locally>`
+> **Live Backend API:** https://smart-docs-project.onrender.com ([Health](https://smart-docs-project.onrender.com/health))  
+> **Live Frontend Link:** `<link once deployed, or http://localhost:5173 locally>`
 
 ---
 
@@ -78,6 +79,8 @@ The goal is **not** blind automation—it is a trustworthy human-in-the-loop web
 
 ### API Endpoints
 
+Base URL: `https://smart-docs-project.onrender.com` (Production on Render) · `http://localhost:5000` (Local)
+
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `GET` | `/health` | Server health check (`{ status: "running", message: "OK" }`) |
@@ -103,16 +106,17 @@ Backend runs on `http://localhost:5000` (`GET http://localhost:5000/health`).
 cd client
 npm install
 cp .env.example .env
-# VITE_API_URL defaults to http://localhost:5000 in client/.env
+# VITE_API_URL uses http://localhost:5000 locally in client/.env (production builds fall back to https://smart-docs-project.onrender.com)
 npm run dev
 ```
 Frontend runs on `http://localhost:5173`.
 
-#### 3. Production Frontend Build
+#### 3. Production Frontend Build & Deployment
 ```bash
 cd client
 npm run build
 ```
+When deploying `client/` (e.g., on Vercel), set `VITE_API_URL=https://smart-docs-project.onrender.com` (also used as the production fallback in `client/src/api/httpClient.js`) and add the deployed frontend origin to `CLIENT_URL` in the Render backend environment.
 
 ---
 
